@@ -1,5 +1,6 @@
 ﻿using OpenmeteoWPF.Model;
 using OpenmeteoWPF.Service;
+using System.Drawing;
 using System.Net.Http;
 using System.Net.Http.Json;
 using System.Text;
@@ -22,12 +23,16 @@ namespace OpenmeteoWPF
     {
         HttpClient client = new HttpClient();
         public Hetnapos data = null;
+        public Idokod kod = null;
         private string hetnapos_url = "https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&hourly=temperature_2m,precipitation,wind_direction_10m";
+
+        private string kod_url = "https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&hourly=weather_code";
 
         public MainWindow()
         {
             InitializeComponent();
             LoadOpenMeteo();
+            LoadIdokod();
         }
 
         private async void LoadOpenMeteo()
@@ -50,6 +55,19 @@ namespace OpenmeteoWPF
             }
         }
 
+        private async Task LoadIdokod()
+        {
+            try
+            {
+                kod = await IdokodService.GetIdokod(kod_url);
+                GetHo();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Hiba az időjárási kód betöltésekor:\n" + ex.Message);
+            }
+        }
+
         private void GetHo()
         {
             try
@@ -59,6 +77,12 @@ namespace OpenmeteoWPF
                     int index = nap.SelectedIndex * 24 + ora.SelectedIndex;
                     fok.Content = data.hourly.temperature_2m[index] + "C";
                     csap.Content = data.hourly.precipitation[index] + "mm";
+
+                    if (kod?.hourly?.weather_code != null && index < kod.hourly.weather_code.Count)
+                    {
+                        kodSzoveg.Content = IdokodLeiro.Leir(kod.hourly.weather_code[index]);
+                    }
+
                     double irany = data.hourly.wind_direction_10m[index];
                     string[] egtajak = { "északi", "északkeleti", "keleti", "délkeleti", "déli", "délnyugati", "nyugati", "északnyugati" };
                     szel.Content = $"{egtajak[(int)Math.Round(irany / 45.0) % 8]} szél ({irany}°)";
