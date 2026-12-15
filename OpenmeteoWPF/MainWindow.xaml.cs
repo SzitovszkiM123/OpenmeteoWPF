@@ -22,7 +22,7 @@ namespace OpenmeteoWPF
     {
         HttpClient client = new HttpClient();
         public Hetnapos data = null;
-        private string hetnapos_url = "https://api.open-meteo.com/v1/forecast?latitude=48.1033&longitude=20.7781&hourly=temperature_2m";
+        private string hetnapos_url = "https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&hourly=temperature_2m,precipitation";
 
         public MainWindow()
         {
@@ -36,6 +36,7 @@ namespace OpenmeteoWPF
             if (data != null)
             {
                 List<string> napok = new List<string>();
+                List<string> orak = new List<string>();
                 foreach (var d in data.hourly.time)
                 {
                     napok.Add(d.Split("T")[0]);
@@ -51,11 +52,18 @@ namespace OpenmeteoWPF
 
         private void GetHo()
         {
-            if (data != null)
+            try
             {
-                int index = nap.SelectedIndex * 24 + ora.SelectedIndex;
-                fok.Content = data.hourly.temperature_2m[index] + "C";
-                csap.Content = data.hourly.precipitation[index] + "mm";
+                if (data != null)
+                {
+                    int index = nap.SelectedIndex * 24 + ora.SelectedIndex;
+                    fok.Content = data.hourly.temperature_2m[index] + "C";
+                    csap.Content = data.hourly.precipitation[index] + "mm";
+
+                }
+            }
+            catch (ArgumentOutOfRangeException ex)
+            {
 
             }
         }

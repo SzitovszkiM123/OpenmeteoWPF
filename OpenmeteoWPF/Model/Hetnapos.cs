@@ -16,8 +16,8 @@ namespace OpenmeteoWPF.Model
     }
     public class Hourly
     {
-        public List<String> time { get; set; }
-        public List<int> temperature_2m { get; set; }
+        public List<string> time { get; set; }
+        public List<double> temperature_2m { get; set; }
 
         public List<double> precipitation { get; set; }
     }

@@ -11,12 +11,13 @@
             <ColumnDefinition Width="300"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
-        <GroupBox Header="Hőmérséklet lekérése" Grid.Column="0" Height="100" VerticalAlignment="Top">
+        <GroupBox Header="Hőmérséklet lekérése" Grid.Column="0" Height="300" VerticalAlignment="Top">
             <StackPanel Orientation="Vertical" VerticalAlignment="Top">
                 <ComboBox x:Name="nap" SelectionChanged="napChanged" Height="25" Width="120" Margin="5"></ComboBox>
                 <ComboBox x:Name="ora" SelectionChanged="oraChanged" Height="25" Width="120" Margin="5"></ComboBox>
                 <Label x:Name="fok" Content="2.4 C" FontSize="30" VerticalAlignment="Center"/>
                 <Label x:Name="csap" Content="0 mm" FontSize="30" VerticalAlignment="Center"/>
+    
             </StackPanel>
         </GroupBox>
 
