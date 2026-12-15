@@ -11,7 +11,7 @@
             <ColumnDefinition Width="300"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
-        <GroupBox Header="Hőmérséklet lekérése" Grid.Column="0" Height="300" VerticalAlignment="Top">
+        <GroupBox Header="Hőmérséklet lekérése" Grid.Column="0" Height="380" VerticalAlignment="Top">
             <StackPanel Orientation="Vertical" VerticalAlignment="Top">
                 <ComboBox x:Name="nap" SelectionChanged="napChanged" Height="25" Width="120" Margin="5"></ComboBox>
                 <ComboBox x:Name="ora" SelectionChanged="oraChanged" Height="25" Width="120" Margin="5"></ComboBox>

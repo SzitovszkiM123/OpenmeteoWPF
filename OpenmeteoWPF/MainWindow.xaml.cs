@@ -22,7 +22,7 @@ namespace OpenmeteoWPF
     {
         HttpClient client = new HttpClient();
         public Hetnapos data = null;
-        private string hetnapos_url = "https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&hourly=temperature_2m,precipitation";
+        private string hetnapos_url = "https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&hourly=temperature_2m,precipitation,wind_direction_10m";
 
         public MainWindow()
         {
