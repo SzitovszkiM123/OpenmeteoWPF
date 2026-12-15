@@ -17,7 +17,13 @@
                 <ComboBox x:Name="ora" SelectionChanged="oraChanged" Height="25" Width="120" Margin="5"></ComboBox>
                 <Label x:Name="fok" Content="2.4 C" FontSize="30" VerticalAlignment="Center"/>
                 <Label x:Name="csap" Content="0 mm" FontSize="30" VerticalAlignment="Center"/>
-    
+
+                <Label x:Name="szel" Content="" FontSize="20" VerticalAlignment="Center"/>
+                <TextBlock x:Name="nyil" Text="↑" FontSize="50" HorizontalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+                    <TextBlock.RenderTransform>
+                        <RotateTransform x:Name="forgat" Angle="0"/>
+                    </TextBlock.RenderTransform>
+                </TextBlock>
             </StackPanel>
         </GroupBox>
 
