@@ -5,8 +5,19 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:OpenmeteoWPF"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="Időjárás előrejelzés" Height="450" Width="800">
     <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <GroupBox Header="Hőmérséklet lekérése" Grid.Column="0" Height="100" VerticalAlignment="Top">
+            <StackPanel Orientation="Vertical" VerticalAlignment="Top">
+                <ComboBox x:Name="nap" Height="20" Width="100" Margin="5"></ComboBox>
+                <ComboBox x:Name="ora" Height="20" Width="100" Margin="5"></ComboBox>
+                <Label x:Name="fok" Content="homerseklet" FontSize="30" VerticalAlignment="Center"/>
+            </StackPanel>
+        </GroupBox>
 
     </Grid>
 </Window>
