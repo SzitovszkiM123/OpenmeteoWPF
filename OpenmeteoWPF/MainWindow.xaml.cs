@@ -59,6 +59,10 @@ namespace OpenmeteoWPF
                     int index = nap.SelectedIndex * 24 + ora.SelectedIndex;
                     fok.Content = data.hourly.temperature_2m[index] + "C";
                     csap.Content = data.hourly.precipitation[index] + "mm";
+                    double irany = data.hourly.wind_direction_10m[index];
+                    string[] egtajak = { "északi", "északkeleti", "keleti", "délkeleti", "déli", "délnyugati", "nyugati", "északnyugati" };
+                    szel.Content = $"{egtajak[(int)Math.Round(irany / 45.0) % 8]} szél ({irany}°)";
+                    forgat.Angle = irany + 180;
 
                 }
             }
