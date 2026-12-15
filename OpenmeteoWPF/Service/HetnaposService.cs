@@ -5,7 +5,7 @@ using System.Net.Http;
 using System.Net.Http.Json;
 using System.Text;
 
-namespace OpenmeteoWPF
+namespace OpenmeteoWPF.Service
 {
     public class HetnaposService
     {

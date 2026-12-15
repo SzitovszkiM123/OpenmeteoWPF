@@ -18,5 +18,7 @@ namespace OpenmeteoWPF.Model
     {
         public List<String> time { get; set; }
         public List<int> temperature_2m { get; set; }
+
+        public List<double> precipitation { get; set; }
     }
 }
